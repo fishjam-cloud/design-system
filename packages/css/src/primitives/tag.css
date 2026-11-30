@@ -1,0 +1,80 @@
+/* Tag: a short label in a pill, for a status or a kind ("Coming soon", "Live", "WebRTC", "<500 ms"), and the kicker
+   pill above a block ("Pay as you go", "Publish", "Free tier": --lg). Always bold; words standing on a surface
+   without a pill are a .fjx-label. Told by its fill, never by an outline: on a white surface give it one of the
+   colours below. */
+.fjx-tag {
+  display: inline-flex;
+  height: 22px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: var(--radii-full);
+  background: var(--colors-bg-surface);
+  color: var(--colors-text-default);
+  font-size: var(--font-sizes-xs);
+  font-weight: var(--font-weights-bold);
+  letter-spacing: var(--letter-spacings-wide);
+  line-height: var(--line-heights-none);
+  white-space: nowrap;
+}
+
+/* The kicker pill above a block of content. */
+.fjx-tag--lg {
+  height: 28px;
+  padding: 0 12px;
+}
+
+.fjx-tag--caps {
+  text-transform: uppercase;
+}
+
+.fjx-tag--yellow {
+  background: var(--colors-fishjam-yellow-60);
+}
+
+.fjx-tag--sand {
+  background: var(--colors-fishjam-yellow-30);
+}
+
+.fjx-tag--blue {
+  background: var(--colors-fishjam-blue-30);
+}
+
+.fjx-tag--coral {
+  background: var(--colors-fishjam-orange-30);
+}
+
+/* The tints stay light in the dark theme, so the text on them stays ink. */
+:is(.dark, [data-theme="dark"])
+  :is(.fjx-tag--yellow, .fjx-tag--sand, .fjx-tag--blue, .fjx-tag--coral) {
+  color: var(--colors-fishjam-almost-black);
+}
+
+/* On air: coral, white text, with a blinking dot (.fjx-live-dot) in front of the word. */
+.fjx-tag--live {
+  background: var(--colors-fishjam-orange-60);
+  color: var(--colors-white);
+  text-transform: uppercase;
+}
+
+.fjx-live-dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: var(--radii-full);
+  background: currentColor;
+  animation: fjx-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes fjx-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fjx-live-dot {
+    animation: none;
+  }
+}

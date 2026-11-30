@@ -1,0 +1,23 @@
+/* Base: what the marketing site gets from Panda's reset and the library's global rules, for an app that has neither.
+   Optional: it styles the whole page (box sizing, the body's font and colours, the one focus ring), so import it
+   only into an app that adopts the Fishjam look as a whole. Not needed with Tailwind, whose preflight does the same. */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--colors-bg-surface);
+  color: var(--colors-text-default);
+  font-family: var(--fonts-body);
+  font-size: var(--font-sizes-md);
+  line-height: var(--line-heights-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--colors-interactive-focus-ring);
+  outline-offset: 2px;
+}

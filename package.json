@@ -1,0 +1,16 @@
+{
+  "name": "fishjam-ui",
+  "private": true,
+  "type": "module",
+  "description": "The Fishjam design system: tokens, CSS primitives, Tailwind theme, shadcn components and the styleguide",
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "build": "pnpm --filter @fishjam-ui/css build",
+    "test": "pnpm --filter @fishjam-ui/css test && node --test tests/*.test.js",
+    "sync": "node scripts/sync.mjs",
+    "check": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.11"
+  }
+}

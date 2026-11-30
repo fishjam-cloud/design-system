@@ -1,0 +1,55 @@
+/* Segmented control: two or three choices in one pill-shaped track; the chosen one is ink. The estimator's
+   "Describe it / Guide me", the rates table's "Per minute / Per 1,000 minutes".
+   Items are buttons carrying aria-selected (tabs) or aria-pressed (a switch).
+   --fjx-segmented-track and --fjx-segmented-hover adapt it to the surface it sits on. */
+.fjx-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radii-full);
+  background: var(--fjx-segmented-track, var(--colors-fishjam-blue-20));
+}
+
+.fjx-segmented[hidden] {
+  display: none;
+}
+
+.fjx-segmented-item {
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: var(--radii-full);
+  background: transparent;
+  color: var(--colors-text-default);
+  cursor: pointer;
+  font-family: var(--fonts-body);
+  font-size: var(--font-sizes-sm);
+  font-weight: var(--font-weights-medium);
+  line-height: var(--line-heights-snug);
+  transition:
+    background-color var(--durations-fast) ease,
+    color var(--durations-fast) ease;
+}
+
+.fjx-segmented-item:hover {
+  background: var(--fjx-segmented-hover, var(--colors-alpha-white-55));
+}
+
+/* The one focus ring, as the library's global rule draws it; repeated so the control keeps it in an app without
+   that rule. */
+.fjx-segmented-item:focus-visible {
+  outline: 2px solid var(--colors-interactive-focus-ring);
+  outline-offset: 2px;
+}
+
+.fjx-segmented-item:is([aria-selected="true"], [aria-pressed="true"]) {
+  background: var(--colors-fishjam-almost-black);
+  color: var(--colors-white);
+}
+
+/* The track is a light tint in both themes, so its items keep ink text. */
+:is(.dark, [data-theme="dark"])
+  .fjx-segmented-item:not([aria-selected="true"], [aria-pressed="true"]) {
+  color: var(--colors-fishjam-almost-black);
+}

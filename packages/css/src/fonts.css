@@ -1,0 +1,13 @@
+/* DM Sans, the one typeface of Fishjam: a variable font, weights 400 to 700, Latin. SIL Open Font License 1.1
+   (fonts/OFL.txt). It defines --font-dm-sans, which the fonts.body token reads. */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/dm-sans.woff2") format("woff2");
+}
+
+:root {
+  --font-dm-sans: "DM Sans";
+}

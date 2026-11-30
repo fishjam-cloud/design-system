@@ -1,0 +1,45 @@
+/* Section shell: the band, the content column and the heading block that every custom section shares.
+   The rhythm and the widths are tokens (spacing.shell.*, sizes.shell.* in src/tokens.ts), so one
+   change there moves every section. */
+/* A full-width band. The section's own class sets the band colour. */
+.fjx-section {
+  width: 100%;
+  padding: var(--spacing-shell-top) 0 var(--spacing-shell-bottom);
+  color: var(--colors-text-default);
+}
+
+/* For a band whose last child paints its own bottom edge. */
+.fjx-section--flush-bottom {
+  padding-bottom: 0;
+}
+
+/* The content column: the band's width minus the gutters, up to --fjx-container-max (the wide width unless a
+   section narrows it). */
+.fjx-container {
+  width: min(
+    calc(100% - 2 * var(--spacing-shell-gutter)),
+    var(--fjx-container-max, var(--sizes-shell-wide))
+  );
+  margin-inline: auto;
+}
+
+/* The heading, and an optional lead paragraph, centred above the content. */
+.fjx-section-head {
+  display: flex;
+  max-width: var(--sizes-shell-narrow);
+  margin: 0 auto var(--spacing-shell-head);
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.fjx-section-head :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .fjx-section-head {
+    gap: 16px;
+  }
+}

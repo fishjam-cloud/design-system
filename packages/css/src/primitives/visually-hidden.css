@@ -1,0 +1,9 @@
+/* Visually hidden: text for screen readers only (a label, a live status), taking no space on screen. */
+.fjx-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,38 @@
+/* Text links of the custom sections. Buttons are the library Button (or .fjx-btn where markup is built by a
+   script); these are for links that read as text. */
+/* A link on a line of its own, such as "See full pricing →": semibold, underlined on hover. */
+.fjx-link {
+  color: var(--colors-text-default);
+  font-size: var(--font-sizes-md);
+  font-weight: var(--font-weights-semibold);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.fjx-link:hover {
+  text-decoration: underline;
+}
+
+/* The one focus ring, as the library's global rule draws it; repeated so the link keeps it in an app without
+   that rule. */
+.fjx-link:focus-visible {
+  outline: 2px solid var(--colors-interactive-focus-ring);
+  outline-offset: 2px;
+}
+
+/* A link inside a sentence: it takes the size and weight of its text and is always underlined. */
+.fjx-link--underlined {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+}
+
+.fjx-link--underlined:hover {
+  color: var(--colors-text-link);
+}
+
+/* In the link colour, for a secondary action next to a plain link. */
+.fjx-link--accent {
+  color: var(--colors-text-link);
+}

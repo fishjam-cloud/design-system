@@ -1,0 +1,44 @@
+{
+  "name": "@fishjam-ui/css",
+  "version": "0.1.0",
+  "description": "Fishjam design tokens, CSS primitives and the Tailwind theme",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./base.css": "./dist/base.css",
+    "./primitives.css": "./dist/primitives.css",
+    "./primitives/*": "./dist/primitives/*",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./styles.css": "./dist/styles.css",
+    "./copy-pill.js": "./dist/copy-pill.js",
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./tokens.global.js": "./dist/tokens.global.js",
+    "./panda": {
+      "types": "./dist/panda.d.ts",
+      "default": "./dist/panda.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node --experimental-strip-types --no-warnings scripts/build.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "@pandacss/dev": "1.8.1",
+    "typescript": "~5.9.3"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  }
+}

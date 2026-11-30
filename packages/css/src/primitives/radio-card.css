@@ -1,0 +1,57 @@
+/* Radio card: a choice drawn as a card. The radio input itself is invisible and laid over the card, so the card
+   sits right after it in the markup: <label><input type="radio"><span class="fjx-radio-card">...</span></label>.
+   The card is a grid with a "dot" area for the radio mark; each use names its other areas.
+   A light edge at rest; the chosen card is told by its fill (--fjx-radio-checked), not by an outline. */
+.fjx-radio-card {
+  display: grid;
+  height: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 10px 14px 10px 12px;
+  border: 1px solid var(--colors-border-emphasis);
+  border-radius: var(--radii-xl);
+  background: var(--colors-bg-surface);
+  column-gap: 10px;
+  transition:
+    background-color var(--durations-fast) ease,
+    border-color var(--durations-fast) ease;
+}
+
+.fjx-radio-card::before {
+  width: 11px;
+  height: 11px;
+  box-sizing: border-box;
+  border: 1px solid var(--colors-border-strong);
+  border-radius: 50%;
+  background: transparent;
+  content: "";
+  grid-area: dot;
+  transition:
+    background-color var(--durations-fast) ease,
+    border-color var(--durations-fast) ease;
+}
+
+input:not(:disabled):hover + .fjx-radio-card {
+  background: var(--colors-interactive-ghost-hover);
+}
+
+input:checked + .fjx-radio-card {
+  border-color: transparent;
+  background: var(--fjx-radio-checked, var(--colors-fishjam-blue-30));
+}
+
+/* The chosen tint stays light in the dark theme, so the text on it stays ink. */
+:is(.dark, [data-theme="dark"]) input:checked + .fjx-radio-card {
+  color: var(--colors-fishjam-almost-black);
+}
+
+input:checked + .fjx-radio-card::before {
+  border-color: transparent;
+  background: var(--colors-fishjam-orange-60);
+}
+
+/* The input takes the focus; the card shows it. */
+input:focus-visible + .fjx-radio-card {
+  outline: 2px solid var(--colors-interactive-focus-ring);
+  outline-offset: 2px;
+}

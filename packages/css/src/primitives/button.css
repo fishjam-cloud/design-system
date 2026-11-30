@@ -1,0 +1,56 @@
+/* Button (CSS): the twin of the library Button at its medium size, for markup that a script builds as a string
+   (the estimator) and cannot render the component. It reads the tokens of the library Button and repeats its
+   spacing (an 8px gap, 12px by 16px padding), so the two stay identical. Everywhere else use <Button> from
+   @swmansion/ui-components. --secondary is the library's "outline" variant. */
+.fjx-btn {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: var(--sizes-button\.md);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radii-button);
+  cursor: pointer;
+  font-family: var(--fonts-body);
+  font-size: var(--font-sizes-md);
+  font-weight: var(--font-weights-medium);
+  line-height: var(--line-heights-normal);
+  text-decoration: none;
+  transition:
+    background-color var(--durations-fast) ease,
+    border-color var(--durations-fast) ease,
+    color var(--durations-fast) ease,
+    opacity var(--durations-fast) ease;
+}
+
+/* The one focus ring, as the library's global rule draws it; repeated so the button keeps it in an app without
+   that rule. */
+.fjx-btn:focus-visible {
+  outline: 2px solid var(--colors-interactive-focus-ring);
+  outline-offset: 2px;
+}
+
+.fjx-btn--primary {
+  background: var(--colors-interactive-primary);
+  color: var(--colors-text-inverse);
+}
+
+.fjx-btn--primary:is(:hover, :focus-visible) {
+  background: var(--colors-interactive-primary-hover);
+}
+
+.fjx-btn--primary:active {
+  background: var(--colors-interactive-primary-active);
+}
+
+.fjx-btn--secondary {
+  border-color: var(--colors-border-brand);
+  background: var(--colors-interactive-secondary);
+  color: var(--colors-text-default);
+}
+
+.fjx-btn--secondary:is(:hover, :focus-visible) {
+  background: var(--colors-interactive-secondary-hover);
+}

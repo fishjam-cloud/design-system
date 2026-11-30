@@ -1,0 +1,11 @@
+/* Label: a few words in small capitals standing on a surface: an eyebrow or kicker, a table header, the heading of
+   a group inside a panel, the name of a part in a diagram. It sets the type only; its colour and spacing come from
+   where it sits. Words on a pill of their own are a tag (.fjx-tag.fjx-tag--caps), not a label: a tag is bold, a
+   label semibold. */
+.fjx-label {
+  font-size: var(--font-sizes-xs);
+  font-weight: var(--font-weights-semibold);
+  letter-spacing: var(--letter-spacings-wide);
+  line-height: var(--line-heights-snug);
+  text-transform: uppercase;
+}

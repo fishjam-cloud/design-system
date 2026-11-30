@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "fishjam",
+  "homepage": "https://fishjam.io",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Ink fill, 8px corners, no shadow; 48px tall by default.",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "files": [{ "path": "registry/ui/button.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "48px, a light edge, the focus ring as a 2px shadow.",
+      "dependencies": [],
+      "files": [{ "path": "registry/ui/input.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "The name of a form field.",
+      "dependencies": ["@radix-ui/react-label"],
+      "files": [{ "path": "registry/ui/label.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A trigger like the Input and a floating menu with a light edge.",
+      "dependencies": ["@radix-ui/react-select", "lucide-react"],
+      "devDependencies": ["tw-animate-css"],
+      "files": [{ "path": "registry/ui/select.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "16px corners, a light edge on the page's own surface, no shadow.",
+      "dependencies": [],
+      "files": [{ "path": "registry/ui/card.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A quiet fill instead of an edge.",
+      "dependencies": ["class-variance-authority"],
+      "files": [{ "path": "registry/ui/alert.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Toaster",
+      "description": "Toasts as floating cards with a light edge.",
+      "dependencies": ["sonner"],
+      "files": [{ "path": "registry/ui/sonner.tsx", "type": "registry:ui" }]
+    }
+  ]
+}

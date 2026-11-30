@@ -1,0 +1,88 @@
+/* Chip: a pill with a light edge to pick, suggest or adjust something: the estimator's examples, assumptions and
+   add-ons, the questions of the voice agent demo. A button unless it is --static. */
+.fjx-chip {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--colors-border-emphasis);
+  border-radius: var(--radii-full);
+  background: var(--colors-bg-surface);
+  color: var(--colors-text-default);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--font-sizes-sm);
+  font-weight: var(--font-weights-medium);
+  line-height: var(--line-heights-snug);
+  transition:
+    background-color var(--durations-fast) ease,
+    border-color var(--durations-fast) ease;
+}
+
+.fjx-chip:hover {
+  background: var(--colors-interactive-ghost-hover);
+}
+
+/* The one focus ring, as the library's global rule draws it; repeated so the chip keeps it in an app without
+   that rule. */
+.fjx-chip:focus-visible {
+  outline: 2px solid var(--colors-interactive-focus-ring);
+  outline-offset: 2px;
+}
+
+/* The one that is chosen or playing. */
+.fjx-chip:is([aria-current], [aria-pressed="true"]) {
+  border-color: transparent;
+  background: var(--colors-fishjam-blue-30);
+}
+
+/* The blue tint stays light in the dark theme, so the text on it stays ink. */
+:is(.dark, [data-theme="dark"])
+  .fjx-chip:is([aria-current], [aria-pressed="true"]) {
+  color: var(--colors-fishjam-almost-black);
+}
+
+.fjx-chip[disabled] {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* Compact, for a row that has to fit a narrow panel. */
+.fjx-chip--sm {
+  min-height: 0;
+  padding: 8px 12px;
+  font-size: var(--font-sizes-xs);
+  font-weight: var(--font-weights-semibold);
+  line-height: var(--line-heights-snug);
+}
+
+/* Something the estimator assumed: quieter, and marked as open to change. */
+.fjx-chip--assumption {
+  font-weight: var(--font-weights-regular);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+/* No edge: reads as a link among chips. */
+.fjx-chip--ghost {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A fact, not a control. */
+.fjx-chip--static {
+  cursor: default;
+}
+
+.fjx-chip--static:hover {
+  background: var(--colors-bg-surface);
+}
+
+/* A saved estimate: quieter than the examples above it. */
+.fjx-chip--recent {
+  max-width: 100%;
+  font-weight: var(--font-weights-regular);
+}
