@@ -59,6 +59,41 @@
       "description": "Toasts as floating cards with a light edge.",
       "dependencies": ["sonner"],
       "files": [{ "path": "registry/ui/sonner.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Rows divided by a hairline; the chevron turns when a row opens.",
+      "dependencies": ["@radix-ui/react-accordion", "lucide-react"],
+      "devDependencies": ["tw-animate-css"],
+      "files": [{ "path": "registry/ui/accordion.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short label in a pill, told by its fill.",
+      "dependencies": ["class-variance-authority"],
+      "files": [{ "path": "registry/ui/badge.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A floating card with a light edge and no shadow.",
+      "dependencies": ["@radix-ui/react-popover"],
+      "devDependencies": ["tw-animate-css"],
+      "files": [{ "path": "registry/ui/popover.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in from an edge of the screen over an ink scrim.",
+      "dependencies": ["@radix-ui/react-dialog", "lucide-react"],
+      "devDependencies": ["tw-animate-css"],
+      "files": [{ "path": "registry/ui/sheet.tsx", "type": "registry:ui" }]
     }
   ]
 }

@@ -34,7 +34,7 @@ function SelectTrigger({
         "flex w-full items-center justify-between gap-2 rounded-md border border-input bg-transparent px-4",
         "text-base whitespace-nowrap text-foreground transition-shadow outline-none",
         "data-[size=default]:h-12 data-[size=sm]:h-8 data-[size=sm]:px-3 data-[size=sm]:text-sm",
-        "data-[placeholder]:text-placeholder focus-visible:ring-2 focus-visible:ring-ring",
+        "focus-visible:ring-2 focus-visible:ring-ring data-[placeholder]:text-placeholder",
         "disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive",
         "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex",
         "*:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2",
@@ -65,7 +65,7 @@ function SelectContent({
           "relative z-50 max-h-(--radix-select-content-available-height) min-w-[8rem]",
           "origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto",
           "rounded-xl border border-input bg-popover text-popover-foreground",
-          "data-[state=open]:animate-in data-[state=closed]:animate-out",
+          "data-[state=closed]:animate-out data-[state=open]:animate-in",
           "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
           "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
           position === "popper" &&

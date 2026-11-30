@@ -27,7 +27,9 @@ pnpm check                  # biome check --write
 - **Registry components** follow the site's rules: ink fill, 8px controls, 16px cards, no shadows, a light edge
   (`border-input`) instead of an outline, one focus ring. They export components only (React Refresh), use
   `import type`, import `cn` from `@/lib/utils`, and must stay formatted at 80 columns: consumers run Prettier in
-  ESLint and fail their build otherwise. After editing one, run `pnpm check`, sync, and run the consumer's
-  `prettier --check` and `eslint`.
+  ESLint and fail their build otherwise. Classes inside one string follow the order of `prettier-plugin-tailwindcss`
+  (`web-react/fishjam-chat` in the examples repository runs it with the Fishjam theme). After editing one, run
+  `pnpm check`, sync, and run the consumer's `prettier --check` and `eslint`. Add a component only when an app
+  renders it.
 - **Copied files carry a version and a hash** (`scripts/check.mjs`). Never edit them in a consumer; change this repo
   and sync.
