@@ -32,6 +32,13 @@
   outline-offset: 2px;
 }
 
+/* Switched off, as the library Button: half as strong and out of the pointer's reach. */
+.fjx-btn:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .fjx-btn--primary {
   background: var(--colors-interactive-primary);
   color: var(--colors-text-inverse);
