@@ -1,7 +1,7 @@
 // The behaviour of the copy pill (primitives/copy-pill.css): a button carrying the text to copy in data-copy. After a
 // click it shows a tick for a moment (data-copied) and tells screen readers it was copied.
 //
-//   import { initCopyPills } from "@fishjam-ui/css/copy-pill.js";
+//   import { initCopyPills } from "@fishjam-cloud/design-system/copy-pill.js";
 //   initCopyPills(); // every [data-copy] in the document
 
 const COPIED_MS = 1600;

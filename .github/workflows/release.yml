@@ -1,0 +1,37 @@
+name: Publish to npm
+
+# Publish a GitHub release tagged v<version of packages/css/package.json>. A pre-release goes out under the rc tag.
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish-npm:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check that the tag is the package version
+        run: |
+          version=$(node -p "require('./packages/css/package.json').version")
+          if [ "${GITHUB_REF_NAME#v}" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match packages/css/package.json version $version"
+            exit 1
+          fi
+      - run: pnpm build
+      - run: pnpm test
+      # npm takes the README and the licence from the package's own folder.
+      - run: cp LICENSE README.md packages/css/
+      - run: npm publish --provenance --access public ${{ github.event.release.prerelease && '--tag rc' || '' }}
+        working-directory: packages/css
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

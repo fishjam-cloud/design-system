@@ -1,9 +1,9 @@
-// Copies the Fishjam design system into another repository, as files, for repositories that cannot install the
-// package (public ones: the private registry is not reachable from their CI or by the people who clone them).
+// Copies the Fishjam design system into another repository, as files: the shadcn components, and the CSS for a
+// repository that would rather not depend on the npm package.
 //
 //   pnpm build && pnpm sync <path to the repository>
 //
-// The repository says what it takes in fishjam-ui.json at its root:
+// The repository says what it takes in fishjam-design-system.json at its root:
 //
 //   { "version": "0.1.0",
 //     "apps": [{ "dir": "web-react/livestreaming",
@@ -13,7 +13,7 @@
 // Parts (packages/css/dist/parts): fonts (DM Sans; the font file is copied next to the CSS), tokens, base, tailwind (the Tailwind v4 theme),
 // primitives; "name@layer" wraps a part in that cascade layer. Components come from registry/ui.
 //
-// Every copied file starts with a header holding the version and a hash of the rest; scripts/fishjam-ui-check.mjs,
+// Every copied file starts with a header holding the version and a hash of the rest; scripts/fishjam-design-system-check.mjs,
 // copied too, fails CI when a copied file was edited by hand. The command also lists the copied CSS in the app's
 // .prettierignore (generated files are not formatted) and warns about dependencies an app lacks.
 import fs from "node:fs";
@@ -32,7 +32,7 @@ const registry = JSON.parse(
 const target = process.argv[2];
 if (!target) {
   console.error(
-    "Usage: pnpm sync <path to the repository with a fishjam-ui.json>",
+    "Usage: pnpm sync <path to the repository with a fishjam-design-system.json>",
   );
   process.exit(1);
 }
@@ -69,7 +69,7 @@ function cssFile(parts) {
     })
     .join("\n\n")}\n`;
   return (
-    `/* fishjam-ui ${version} · ${parts.join(", ")}\n` +
+    `/* fishjam-design-system ${version} · ${parts.join(", ")}\n` +
     "   Copied from the Fishjam design system by `pnpm sync`: change it there and sync again, never here.\n" +
     (parts.some((part) => part.startsWith("fonts"))
       ? "   DM Sans: SIL Open Font License 1.1 (https://openfontlicense.org).\n"
@@ -84,7 +84,7 @@ function componentFile(name) {
   const source = item.files[0].path;
   const body = fs.readFileSync(path.join(ROOT, source), "utf8");
   return (
-    `// fishjam-ui ${version} · ${source}\n` +
+    `// fishjam-design-system ${version} · ${source}\n` +
     "// Copied from the Fishjam design system by `pnpm sync`: change it there.\n" +
     `// sha256:${sha256(body)}\n${body}`
   );
@@ -143,10 +143,10 @@ for (const app of config.apps ?? []) {
 }
 
 write(
-  path.join(repo, "scripts/fishjam-ui-check.mjs"),
+  path.join(repo, "scripts/fishjam-design-system-check.mjs"),
   fs.readFileSync(path.join(ROOT, "scripts/check.mjs"), "utf8"),
 );
 write(configPath, `${JSON.stringify(config, null, 2)}\n`);
 console.log(
-  `fishjam-ui ${version}: ${files.length} files copied into ${repo}. CI check: node scripts/fishjam-ui-check.mjs`,
+  `fishjam-design-system ${version}: ${files.length} files copied into ${repo}. CI check: node scripts/fishjam-design-system-check.mjs`,
 );

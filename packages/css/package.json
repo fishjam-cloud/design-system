@@ -1,7 +1,18 @@
 {
-  "name": "@fishjam-ui/css",
+  "name": "@fishjam-cloud/design-system",
   "version": "0.1.0",
   "description": "Fishjam design tokens, CSS primitives and the Tailwind theme",
+  "license": "Apache-2.0 AND OFL-1.1",
+  "author": "Fishjam Team",
+  "homepage": "https://github.com/fishjam-cloud/design-system#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fishjam-cloud/design-system.git",
+    "directory": "packages/css"
+  },
+  "bugs": {
+    "url": "https://github.com/fishjam-cloud/design-system/issues"
+  },
   "type": "module",
   "files": [
     "dist"
@@ -39,6 +50,6 @@
     "typescript": "~5.9.3"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

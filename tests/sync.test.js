@@ -12,7 +12,9 @@ const node = (args, cwd) =>
   spawnSync(process.execPath, args, { cwd, encoding: "utf8" });
 
 test("sync copies the files and the check guards them", () => {
-  const repo = fs.mkdtempSync(path.join(os.tmpdir(), "fishjam-ui-sync-"));
+  const repo = fs.mkdtempSync(
+    path.join(os.tmpdir(), "fishjam-design-system-sync-"),
+  );
   try {
     fs.mkdirSync(path.join(repo, "app"));
     fs.writeFileSync(path.join(repo, "app/.prettierignore"), "dist\n");
@@ -21,7 +23,7 @@ test("sync copies the files and the check guards them", () => {
       JSON.stringify({ dependencies: { "class-variance-authority": "1" } }),
     );
     fs.writeFileSync(
-      path.join(repo, "fishjam-ui.json"),
+      path.join(repo, "fishjam-design-system.json"),
       JSON.stringify({
         version: "0.0.0",
         apps: [
@@ -47,7 +49,10 @@ test("sync copies the files and the check guards them", () => {
     assert.match(sync.stderr, /needs: @radix-ui\/react-slot, sonner/);
 
     const css = fs.readFileSync(path.join(repo, "app/src/fishjam.css"), "utf8");
-    assert.match(css, /^\/\* fishjam-ui \d+\.\d+\.\d+ · fonts, tokens/);
+    assert.match(
+      css,
+      /^\/\* fishjam-design-system \d+\.\d+\.\d+ · fonts, tokens/,
+    );
     assert.match(css, /@layer components \{\n\/\* Fishjam CSS primitives/);
     assert.match(css, /url\("\.\/fonts\/dm-sans\.woff2"\)/);
     for (const file of ["dm-sans.woff2", "OFL.txt"])
@@ -58,7 +63,7 @@ test("sync copies the files and the check guards them", () => {
       /src\/fishjam\.css/,
     );
 
-    const check = path.join(repo, "scripts/fishjam-ui-check.mjs");
+    const check = path.join(repo, "scripts/fishjam-design-system-check.mjs");
     const ok = node([check], repo);
     assert.equal(ok.status, 0, ok.stderr);
     assert.match(ok.stdout, /5 files as synced/);

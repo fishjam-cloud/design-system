@@ -1,21 +1,21 @@
-// Checks the files copied from the Fishjam design system (fishjam-ui) into this repository: every file listed in
-// fishjam-ui.json exists, is unchanged since `pnpm sync` wrote it, and is of the version fishjam-ui.json names.
+// Checks the files copied from the Fishjam design system (github.com/fishjam-cloud/design-system) into this repository: every file listed in
+// fishjam-design-system.json exists, is unchanged since `pnpm sync` wrote it, and is of the version fishjam-design-system.json names.
 //
-//   node scripts/fishjam-ui-check.mjs          (run it in CI)
+//   node scripts/fishjam-design-system-check.mjs          (run it in CI)
 //
-// A failure means a copied file was edited by hand. Change the design system in the fishjam-ui repository
+// A failure means a copied file was edited by hand. Change the design system in github.com/fishjam-cloud/design-system
 // instead and run `pnpm sync <path to this repository>` there. This script is copied by that command too: no
 // dependencies, Node 18 or newer.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-export const CONFIG = "fishjam-ui.json";
+export const CONFIG = "fishjam-design-system.json";
 
 export const sha256 = (text) =>
   crypto.createHash("sha256").update(text).digest("hex");
 
-/** Every file fishjam-ui.json asks for, as { path (from the repo root), kind, ... }. */
+/** Every file fishjam-design-system.json asks for, as { path (from the repo root), kind, ... }. */
 export function listFiles(config) {
   const files = [];
   for (const app of config.apps ?? []) {
@@ -53,7 +53,7 @@ export function listFiles(config) {
 /** Splits a copied file into its header fields and the body the hash covers. */
 export function parse(text) {
   const match = text.match(
-    /^[\s\S]*?fishjam-ui (\S+)[\s\S]*?sha256:([0-9a-f]{64})[^\n]*\n/,
+    /^[\s\S]*?fishjam-design-system (\S+)[\s\S]*?sha256:([0-9a-f]{64})[^\n]*\n/,
   );
   if (!match) return null;
   return {
@@ -76,7 +76,8 @@ function main(root) {
     }
     if (file.kind === "asset") continue;
     const copied = parse(fs.readFileSync(full, "utf8"));
-    if (!copied) problems.push(`${file.path}: has no fishjam-ui header`);
+    if (!copied)
+      problems.push(`${file.path}: has no fishjam-design-system header`);
     else if (copied.version !== config.version)
       problems.push(
         `${file.path}: version ${copied.version}, ${CONFIG} says ${config.version}`,
@@ -86,14 +87,14 @@ function main(root) {
   }
   if (problems.length) {
     console.error(
-      `fishjam-ui: ${problems.length} problem(s) with the files copied from the design system:\n` +
+      `fishjam-design-system: ${problems.length} problem(s) with the files copied from the design system:\n` +
         problems.map((line) => `  ${line}`).join("\n") +
-        "\nChange the design system in the fishjam-ui repository and run `pnpm sync <this repository>` there.",
+        "\nChange the design system in github.com/fishjam-cloud/design-system and run `pnpm sync <this repository>` there.",
     );
     process.exitCode = 1;
   } else
     console.log(
-      `fishjam-ui ${config.version}: ${files.length} files as synced.`,
+      `fishjam-design-system ${config.version}: ${files.length} files as synced.`,
     );
 }
 

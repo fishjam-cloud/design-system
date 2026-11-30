@@ -132,7 +132,7 @@ const primitives = PRIMITIVES.map((name) => {
 });
 const primitivesCss = [
   `/* Fishjam CSS primitives ${version} (fjx-* classes). Plain CSS with no layer of its own: import it into the layer`,
-  '   your app wants, e.g. @import "@fishjam-ui/css/primitives.css" layer(components); It reads tokens.css. */',
+  '   your app wants, e.g. @import "@fishjam-cloud/design-system/primitives.css" layer(components); It reads tokens.css. */',
   ...primitives,
 ].join("\n\n");
 write(path.join(DIST, "primitives.css"), primitivesCss);
@@ -198,5 +198,5 @@ for (const [name, css] of Object.entries(parts))
   write(path.join(DIST, "parts", `${name}.css`), css.trim());
 
 console.log(
-  `Built @fishjam-ui/css ${version}: ${rows.length} tokens, ${PRIMITIVES.length} primitives.`,
+  `Built @fishjam-cloud/design-system ${version}: ${rows.length} tokens, ${PRIMITIVES.length} primitives.`,
 );

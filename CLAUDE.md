@@ -1,4 +1,4 @@
-# fishjam-ui
+# design-system
 
 The Fishjam design system (see README.md). pnpm workspace, Node 22, Biome (2 spaces, double quotes, 80 columns).
 
@@ -7,7 +7,7 @@ The Fishjam design system (see README.md). pnpm workspace, Node 22, Biome (2 spa
 ```bash
 pnpm build                  # packages/css: src -> dist (Panda writes the CSS variables, tsc the JS and types)
 pnpm test                   # package tests + the sync test; needs a build first
-pnpm sync <repo>            # copy into a repository with a fishjam-ui.json (after pnpm build)
+pnpm sync <repo>            # copy into a repository with a fishjam-design-system.json (after pnpm build)
 pnpm check                  # biome check --write
 ```
 
