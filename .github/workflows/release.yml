@@ -1,6 +1,8 @@
 name: Publish to npm
 
 # Publish a GitHub release tagged v<version of packages/css/package.json>. A pre-release goes out under the rc tag.
+# npm trusted publishing: no token. npm checks this job's OIDC token against the package's trusted publisher
+# (fishjam-cloud/design-system, release.yml), so renaming this file breaks publishing until npm is updated too.
 on:
   release:
     types: [published]
@@ -19,6 +21,8 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org
           cache: pnpm
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      - run: npm install -g npm@11
       - run: pnpm install --frozen-lockfile
       - name: Check that the tag is the package version
         run: |
@@ -31,7 +35,6 @@ jobs:
       - run: pnpm test
       # npm takes the README and the licence from the package's own folder.
       - run: cp LICENSE README.md packages/css/
-      - run: npm publish --provenance --access public ${{ github.event.release.prerelease && '--tag rc' || '' }}
+      # Trusted publishing adds the provenance attestation by itself.
+      - run: npm publish --access public ${{ github.event.release.prerelease && '--tag rc' || '' }}
         working-directory: packages/css
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

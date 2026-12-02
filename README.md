@@ -67,7 +67,8 @@ the website is light only.
 
 ## Status
 
-- Not on npm yet: the first release needs the `NPM_TOKEN` secret, with publish rights to the `@fishjam-cloud` scope.
+- Not on npm yet. The release workflow publishes through npm trusted publishing (no token); the first release waits
+  for the package to be created on npm with `fishjam-cloud/design-system` and `release.yml` as its trusted publisher.
 - The styleguide still lives in the website's repository (`/styleguide`); it moves here later.
 
 ## License
